@@ -2,13 +2,9 @@
 
 Vim-style line numbers for [Yazi](https://github.com/sxyazi/yazi)'s file list, and counts to jump with them.
 
-```
-  2   notes.md
-  1   photo.png
- 14   report.pdf      ← cursor row: its absolute position
-  1   slides.key
-  2   todo.txt
-```
+![Hybrid line numbers: the cursor row (notes.md) shows 5, the other rows their distance from it](assets/line-numbers.png)
+
+The cursor row shows its position (5). Every other row shows how far away it is, so `4j` jumps to `slides.key` and `3k` to `Photos`.
 
 - **Hybrid numbers** like Vim's `number` + `relativenumber`: the cursor row shows its position, every other row its distance from the cursor. Relative-only and absolute modes too.
 - **Counts:** type a number, then a motion:
@@ -54,6 +50,12 @@ require("line-numbers"):setup({
 	other = { dim = true },      -- style of the other numbers
 })
 ```
+
+## Compared with relative-motions.yazi
+
+[relative-motions.yazi](https://github.com/dedukun/relative-motions.yazi) does more. With a number it can also delete, copy or select several files at once (`5d`, `5y`, `5v`). If you want that, use it.
+
+The difference is how they fit in. relative-motions takes over drawing the whole file list, so it doesn't work together with other plugins that change the list, like tree.yazi, and it misses newer Yazi features such as drag and drop. line-numbers only adds the numbers, so it works alongside them.
 
 ## Notes
 
